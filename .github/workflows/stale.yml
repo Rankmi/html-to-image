@@ -1,61 +1,22 @@
-name: 👻　Stale
+name: "Close stale PRs"
 on:
   schedule:
-  - cron: "0 0 * * *"
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
 jobs:
-  run:
+  stale:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
     steps:
-      - uses: bubkoo/use-app-token@v1
+      - uses: actions/stale@v9
         with:
-          app_id: ${{ secrets.APP_ID }}
-          private_key: ${{ secrets.PRIVATE_KEY }}
-          variable_name: bot_token
-      - uses: actions/stale@v3
-        with:
-          repo-token: ${{ env.bot_token }}
-          stale-issue-message: >
-            Hiya!
-
-            This issue has gone quiet. Spooky quiet. 👻
-
-            We get a lot of issues, so we currently close issues after 60 days of inactivity. It’s been at least 20 days since the last update here.
-            If we missed this issue or if you want to keep it open, please reply here. You can also add the label "not-stale" to keep this issue open!
-            As a friendly reminder: the best way to see this issue, or any other, fixed is to open a Pull Request.
-
-
-            Thanks for being a part of the Antv community! 💪💯
-
-          close-issue-message: >
-            Hey again!
-
-            It’s been 60 days since anything happened on this issue, so our friendly neighborhood robot (that’s me!) is going to close it.
-            Please keep in mind that I’m only a robot, so if I’ve closed this issue in error, I’m `HUMAN_EMOTION_SORRY`. Please feel free to comment on this issue or create a new one if you need anything else.
-            As a friendly reminder: the best way to see this issue, or any other, fixed is to open a Pull Request.
-
-            Thanks again for being part of the Antv community! 💪💯
-
-          stale-pr-message: >
-            Hiya!
-
-            This PR has gone quiet. Spooky quiet. 👻
-
-            We get a lot of PRs, so we currently close PRs after 60 days of inactivity. It’s been at least 20 days since the last update here.
-            If we missed this PR or if you want to keep it open, please reply here. You can also add the label "not-stale" to keep this PR open!
-
-            Thanks for being a part of the Antv community! 💪💯
-
-          close-pr-message: >
-            Hey again!
-
-            It’s been 60 days since anything happened on this PR, so our friendly neighborhood robot (that’s me!) is going to close it.
-            Please keep in mind that I’m only a robot, so if I’ve closed this PR in error, I’m `HUMAN_EMOTION_SORRY`. Please feel free to comment on this PR or create a new one if you need anything else.
-
-            Thanks again for being part of the Antv community! 💪💯
-
-          days-before-stale: 20
-          days-before-close: 40
-          stale-issue-label: 'stale'
-          exempt-issue-label: 'not-stale,awaiting-approval,work-in-progress'
-          stale-pr-label: 'stale'
-          exempt-pr-label: 'not-stale,awaiting-approval,work-in-progress'
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          stale-pr-message: "Este PR está inactivo desde hace 7 días. Si no hay actividad en los próximos 3 días, será cerrado automáticamente."
+          close-pr-message: "Cerado por inactividad"
+          days-before-pr-stale: 7
+          days-before-pr-close: 3
+          days-before-issue-stale: -1
+          days-before-issue-close: -1
